@@ -168,6 +168,40 @@ CRITICAL INSTRUCTIONS:
         traceback.print_exc()
         return jsonify({"error": f"Error simplifying question via Groq API: {str(e)}"}), 500
 
+@app.route('/api/translate', methods=['POST'])
+def translate_text():
+    if not client:
+        return jsonify({"error": "Groq client is not initialized. Please ensure GROQ_API_KEY is set in .env"}), 500
+
+    data = request.get_json(silent=True) or {}
+    text = data.get('text', '')
+    target_language = data.get('targetLanguage', '')
+
+    if not isinstance(text, str) or not text.strip():
+        return jsonify({"error": "No text provided to translate"}), 400
+    if not isinstance(target_language, str) or not target_language.strip():
+        return jsonify({"error": "No target language provided"}), 400
+
+    try:
+        response = client.chat.completions.create(
+            messages=[
+                {
+                    "role": "system",
+                    "content": "Translate the user's text accurately. Return only the translated text, with no explanation or extra formatting.",
+                },
+                {
+                    "role": "user",
+                    "content": f"Translate the following text to {target_language.strip()}:\n\n{text}",
+                },
+            ],
+            model="llama-3.3-70b-versatile",
+            temperature=0.1,
+        )
+        translated_text = response.choices[0].message.content.strip()
+        return jsonify({"translatedText": translated_text or text})
+    except Exception as e:
+        return jsonify({"error": f"Error translating text via Groq API: {str(e)}"}), 500
+
 @app.route('/health', methods=['GET'])
 def health_check():
     return jsonify({"status": "ok", "api_ready": client is not None})
