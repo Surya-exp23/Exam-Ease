@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { translateText } from '../utils/geminiApi';
-import { stop } from '../utils/ttsHelper';
+import { translateText } from '../utils/examApi';
+import { speak, stop } from '../utils/ttsHelper';
 import QuestionCard from '../components/QuestionCard';
 import AccessibilityToolbar from '../components/AccessibilityToolbar';
 import { Brain, Send, ArrowLeft, Clock } from 'lucide-react';
@@ -22,7 +22,7 @@ const ExamPage = () => {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [escapeWarned, setEscapeWarned] = useState(false);
   const [showEscPopup, setShowEscPopup] = useState(false);
-  const [timeLimit, setTimeLimit] = useState(null);
+  const [, setTimeLimit] = useState(null);
   const [remainingTime, setRemainingTime] = useState(null);
 
   useEffect(() => {
@@ -100,7 +100,6 @@ const ExamPage = () => {
     
     const q = location.state?.questions;
     const title = location.state?.testTitle;
-    const testId = location.state?.testId;
     const tLimit = location.state?.timeLimit;
     if (!q || q.length === 0) {
       const role = localStorage.getItem('examease_role');

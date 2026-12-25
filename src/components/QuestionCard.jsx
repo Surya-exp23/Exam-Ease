@@ -1,9 +1,9 @@
 import { useState, useRef, useEffect } from 'react';
 import { speak, stop } from '../utils/ttsHelper';
 import { Volume2, VolumeX, Mic, MicOff, Wand2 } from 'lucide-react';
-import { simplifyFurther } from '../utils/geminiApi';
+import { simplifyFurther } from '../utils/examApi';
 
-const QuestionCard = ({ question, index, answer, onAnswer, isActive, onTranslate, translatedText }) => {
+const QuestionCard = ({ question, index, answer, onAnswer, isActive, translatedText }) => {
   const [speakingTarget, setSpeakingTarget] = useState(null); // 'question', 0, 1, 2...
   const [activeWordIndex, setActiveWordIndex] = useState(-1);
   const [isListening, setIsListening] = useState(false);
@@ -192,7 +192,8 @@ const QuestionCard = ({ question, index, answer, onAnswer, isActive, onTranslate
           <button
             className={`question-card__speak-btn ${speakingTarget === 'question' ? 'active' : ''}`}
             onClick={() => handleSpeak('question', displayQuestion)}
-            title="Read Question"
+            title="Read question aloud"
+            aria-label="Read question aloud"
             style={{ marginTop: '2px', padding: '6px', borderRadius: '50%', background: 'var(--bg-glass)', border: '1px solid var(--border-color)', color: speakingTarget === 'question' ? 'var(--primary)' : 'inherit' }}
           >
             {speakingTarget === 'question' ? <VolumeX size={16} /> : <Volume2 size={16} />}
@@ -214,6 +215,7 @@ const QuestionCard = ({ question, index, answer, onAnswer, isActive, onTranslate
             <button 
               onClick={handleSimplifyFurther}
               disabled={isSimplifying}
+              className="question-card__simplify-btn"
               style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'transparent', border: 'none', color: 'var(--primary)', cursor: isSimplifying ? 'not-allowed' : 'pointer', fontWeight: 'bold' }}
             >
               <Wand2 size={16} /> 
@@ -235,7 +237,8 @@ const QuestionCard = ({ question, index, answer, onAnswer, isActive, onTranslate
               <div key={i} style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '8px' }}>
                 <button
                   onClick={() => handleSpeak(i, option)}
-                  title="Read Option"
+                  title="Read option aloud"
+                  aria-label="Read option aloud"
                   style={{ padding: '6px', borderRadius: '50%', background: 'var(--bg-glass)', border: '1px solid var(--border-color)', color: speakingTarget === i ? 'var(--primary)' : 'inherit' }}
                 >
                   {speakingTarget === i ? <VolumeX size={14} /> : <Volume2 size={14} />}
@@ -263,6 +266,7 @@ const QuestionCard = ({ question, index, answer, onAnswer, isActive, onTranslate
           <div style={{ position: 'relative', marginTop: '20px' }}>
             <textarea
               className="question-card__textarea"
+              aria-label={`Your answer for question ${question.id}`}
               placeholder="Type your answer here or use the microphone..."
               value={answer || ''}
               onChange={(e) => onAnswer(question.id, e.target.value)}
@@ -271,15 +275,18 @@ const QuestionCard = ({ question, index, answer, onAnswer, isActive, onTranslate
             />
             <button
               onClick={toggleListening}
-              title={isListening ? "Stop Listening" : "Start Listening"}
+              className="question-card__mic-btn"
+              title={isListening ? "Stop listening" : "Answer by voice"}
+              aria-label={isListening ? "Stop listening" : "Answer by voice"}
+              aria-pressed={isListening}
               style={{
                 position: 'absolute',
                 right: '12px',
                 bottom: '12px',
                 padding: '8px',
                 borderRadius: '50%',
-                background: isListening ? '#ef4444' : 'var(--bg-glass, rgba(255, 255, 255, 0.1))',
-                color: isListening ? '#fff' : 'inherit',
+                background: isListening ? 'var(--danger)' : 'var(--bg-card)',
+                color: isListening ? '#fff' : 'var(--text-primary)',
                 border: '1px solid var(--border-color, rgba(255, 255, 255, 0.2))',
                 cursor: 'pointer',
                 display: 'flex',

@@ -2,8 +2,6 @@
  * Text-to-Speech helper using Web Speech API
  */
 
-let currentUtterance = null;
-
 /**
  * Speak the given text aloud
  * @param {string} text - Text to speak
@@ -35,7 +33,6 @@ export function speak(text, options = {}) {
     utterance.onboundary = options.onBoundary;
   }
 
-  currentUtterance = utterance;
   window.speechSynthesis.speak(utterance);
 }
 
@@ -46,7 +43,6 @@ export function stop() {
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
-  currentUtterance = null;
 }
 
 /**

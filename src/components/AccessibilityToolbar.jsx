@@ -29,7 +29,7 @@ const LANGUAGES = [
 
 const AccessibilityToolbar = ({ onTranslate, onReset }) => {
   const [fontScale, setFontScale] = useState(1);
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(() => document.body.classList.contains('dark-mode'));
   const [focusMode, setFocusMode] = useState(false);
   const [dyslexiaFont, setDyslexiaFont] = useState(false);
   const [showLangMenu, setShowLangMenu] = useState(false);
@@ -48,8 +48,9 @@ const AccessibilityToolbar = ({ onTranslate, onReset }) => {
   };
 
   const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-    document.body.classList.toggle('light-mode');
+    const next = !darkMode;
+    setDarkMode(next);
+    document.body.classList.toggle('dark-mode', next);
   };
 
   const toggleFocusMode = () => {
@@ -76,12 +77,12 @@ const AccessibilityToolbar = ({ onTranslate, onReset }) => {
 
   const handleReset = () => {
     setFontScale(1);
-    setDarkMode(true);
+    setDarkMode(false);
     setFocusMode(false);
     setDyslexiaFont(false);
     setSelectedLang('');
     document.documentElement.style.setProperty('--font-size-scale', 1);
-    document.body.classList.remove('light-mode', 'focus-mode', 'dyslexia-font');
+    document.body.classList.remove('dark-mode', 'focus-mode', 'dyslexia-font');
     stop();
     if (onReset) onReset();
   };
@@ -92,11 +93,11 @@ const AccessibilityToolbar = ({ onTranslate, onReset }) => {
       <div className="a11y-toolbar__tools">
         {/* Text Size */}
         <div className="a11y-toolbar__group">
-          <button className="a11y-btn" onClick={handleZoomOut} title="Decrease text size">
+          <button type="button" className="a11y-btn" onClick={handleZoomOut} title="Decrease text size" aria-label="Decrease text size">
             <ZoomOut size={18} />
           </button>
           <span className="a11y-toolbar__scale">{Math.round(fontScale * 100)}%</span>
-          <button className="a11y-btn" onClick={handleZoomIn} title="Increase text size">
+          <button type="button" className="a11y-btn" onClick={handleZoomIn} title="Increase text size" aria-label="Increase text size">
             <ZoomIn size={18} />
           </button>
         </div>
@@ -104,24 +105,24 @@ const AccessibilityToolbar = ({ onTranslate, onReset }) => {
         <div className="a11y-toolbar__divider"></div>
 
         {/* Dark/Light Mode */}
-        <button className="a11y-btn" onClick={toggleDarkMode} title={darkMode ? 'Light mode' : 'Dark mode'}>
+        <button type="button" className="a11y-btn" onClick={toggleDarkMode} title={darkMode ? 'Light mode' : 'Dark mode'} aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'} aria-pressed={darkMode}>
           {darkMode ? <Sun size={18} /> : <Moon size={18} />}
         </button>
 
         {/* Focus Mode */}
-        <button className={`a11y-btn ${focusMode ? 'a11y-btn--active' : ''}`} onClick={toggleFocusMode} title="Focus mode">
+        <button type="button" className={`a11y-btn ${focusMode ? 'a11y-btn--active' : ''}`} onClick={toggleFocusMode} title="Focus mode" aria-label="Focus mode" aria-pressed={focusMode}>
           <Eye size={18} />
         </button>
 
         {/* Dyslexia Font */}
-        <button className={`a11y-btn ${dyslexiaFont ? 'a11y-btn--active' : ''}`} onClick={toggleDyslexiaFont} title="Dyslexia-friendly font">
+        <button type="button" className={`a11y-btn ${dyslexiaFont ? 'a11y-btn--active' : ''}`} onClick={toggleDyslexiaFont} title="Dyslexia-friendly font" aria-label="Dyslexia-friendly font" aria-pressed={dyslexiaFont}>
           <Type size={18} />
         </button>
 
         <div className="a11y-toolbar__divider"></div>
 
         {/* Read All */}
-        <button className="a11y-btn" onClick={handleReadAll} title="Read all questions">
+        <button type="button" className="a11y-btn" onClick={handleReadAll} title="Read all questions" aria-label="Read all questions">
           <Volume2 size={18} />
         </button>
 
@@ -131,6 +132,8 @@ const AccessibilityToolbar = ({ onTranslate, onReset }) => {
             className={`a11y-btn ${selectedLang ? 'a11y-btn--active' : ''}`}
             onClick={() => setShowLangMenu(!showLangMenu)}
             title="Translate"
+            aria-label="Translate questions"
+            aria-expanded={showLangMenu}
           >
             <Languages size={18} />
           </button>
@@ -140,6 +143,8 @@ const AccessibilityToolbar = ({ onTranslate, onReset }) => {
               {LANGUAGES.map(lang => (
                 <button
                   key={lang.code}
+                  type="button"
+                  aria-pressed={selectedLang === lang.code}
                   className={`a11y-toolbar__lang-option ${selectedLang === lang.code ? 'a11y-toolbar__lang-option--active' : ''}`}
                   onClick={() => handleTranslate(lang.code)}
                 >
@@ -153,7 +158,7 @@ const AccessibilityToolbar = ({ onTranslate, onReset }) => {
         <div className="a11y-toolbar__divider"></div>
 
         {/* Reset */}
-        <button className="a11y-btn" onClick={handleReset} title="Reset all settings">
+        <button type="button" className="a11y-btn" onClick={handleReset} title="Reset all settings" aria-label="Reset all accessibility settings">
           <RotateCcw size={18} />
         </button>
       </div>

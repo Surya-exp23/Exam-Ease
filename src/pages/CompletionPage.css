@@ -119,7 +119,7 @@
 .completion__timer-bar-fill {
   height: 100%;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--secondary), var(--primary));
+  background: linear-gradient(90deg, var(--accent), var(--primary-dark));
   transition: width 1s linear;
 }
 
@@ -168,3 +168,20 @@
     opacity: 0;
   }
 }
+
+/* Professional polish + responsive */
+.completion__bg-orb { opacity: 0.12; }
+.completion__card { padding: 48px 40px; border-radius: var(--radius); background: var(--bg-card); box-shadow: var(--shadow-md); }
+.completion__motivation { color: var(--primary); }
+.completion__timer { letter-spacing: 2px; }
+.completion__timer--warning { color: var(--warning); }
+.completion__timer--normal { color: var(--accent); }
+.completion__timer-bar { background: var(--bg-secondary); }
+.completion__logout { min-height: 52px; }
+@media (max-width: 640px) {
+  .completion { padding: 20px 16px; }
+  .completion__card { padding: 36px 24px; }
+  .completion__emoji { font-size: 3rem; }
+}
+
+.completion__card, .completion__emoji, .completion__title, .completion__message, .completion__motivation, .completion__timer-section, .completion__logout { opacity: 1 !important; transform: none !important; }

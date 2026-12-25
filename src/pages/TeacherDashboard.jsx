@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { saveTest, getTestsByCreator, deleteTest } from '../utils/testStore';
 import { extractTextFromPDF } from '../utils/pdfParser';
-import { simplifyQuestions } from '../utils/geminiApi';
+import { simplifyQuestions } from '../utils/examApi';
 import gsap from 'gsap';
 import {
   Brain, LogOut, Plus, Trash2, FileText, Upload,
@@ -191,7 +191,7 @@ const TeacherDashboard = () => {
         </button>
       </div>
 
-      {error && <div className="td__error">{error}</div>}
+      {error && <div className="td__error" role="alert">{error}</div>}
 
       {/* Standalone PDF Upload Zone (when form is not open) */}
       {!showCreateForm && (
@@ -236,27 +236,30 @@ const TeacherDashboard = () => {
 
           <div className="td__form-row">
             <div className="td__form-group">
-              <label className="td__form-label">Test Title *</label>
+              <label className="td__form-label" htmlFor="td-test-title">Test Title *</label>
               <input
                 className="td__form-input"
+                id="td-test-title"
                 placeholder="e.g., Science Chapter 5 Quiz"
                 value={testTitle}
                 onChange={(e) => setTestTitle(e.target.value)}
               />
             </div>
             <div className="td__form-group">
-              <label className="td__form-label">Subject</label>
+              <label className="td__form-label" htmlFor="td-test-subject">Subject</label>
               <input
                 className="td__form-input"
+                id="td-test-subject"
                 placeholder="e.g., Science, Math, English"
                 value={testSubject}
                 onChange={(e) => setTestSubject(e.target.value)}
               />
             </div>
             <div className="td__form-group">
-              <label className="td__form-label">Time Limit (mins)</label>
+              <label className="td__form-label" htmlFor="td-time-limit">Time Limit (mins)</label>
               <input
                 className="td__form-input"
+                id="td-time-limit"
                 type="number"
                 min="0"
                 placeholder="e.g., 30 (0 for no limit)"
@@ -336,12 +339,14 @@ const TeacherDashboard = () => {
               <button
                 className={`td__type-btn ${currentQ.type === 'mcq' ? 'td__type-btn--active' : ''}`}
                 onClick={() => setCurrentQ({ ...currentQ, type: 'mcq' })}
+                aria-pressed={currentQ.type === 'mcq'}
               >
                 MCQ
               </button>
               <button
                 className={`td__type-btn ${currentQ.type === 'subjective' ? 'td__type-btn--active' : ''}`}
                 onClick={() => setCurrentQ({ ...currentQ, type: 'subjective' })}
+                aria-pressed={currentQ.type === 'subjective'}
               >
                 Written
               </button>
@@ -349,6 +354,7 @@ const TeacherDashboard = () => {
 
             <textarea
               className="td__add-q-input"
+              aria-label="Question text"
               placeholder="Type your question here..."
               rows={3}
               value={currentQ.question}
@@ -361,6 +367,7 @@ const TeacherDashboard = () => {
                   <input
                     key={i}
                     className="td__add-q-option"
+                    aria-label={`Option ${String.fromCharCode(65 + i)}`}
                     placeholder={`Option ${String.fromCharCode(65 + i)}`}
                     value={opt}
                     onChange={(e) => {
@@ -375,13 +382,14 @@ const TeacherDashboard = () => {
 
             <div className="td__add-q-footer">
               <div className="td__add-q-marks">
-                <label>Marks:</label>
+                <label htmlFor="td-question-marks">Marks:</label>
                 <input
                   type="number"
                   min="1"
                   max="100"
                   value={currentQ.marks}
                   onChange={(e) => setCurrentQ({ ...currentQ, marks: parseInt(e.target.value) || 1 })}
+                  id="td-question-marks"
                   className="td__add-q-marks-input"
                 />
               </div>
@@ -405,7 +413,7 @@ const TeacherDashboard = () => {
                       {q.type === 'mcq' ? 'MCQ' : 'Written'}
                     </span>
                     {q.marks && <span className="td__preview-marks">{q.marks}m</span>}
-                    <button className="td__preview-delete" onClick={() => handleRemoveQuestion(i)}>
+                    <button type="button" className="td__preview-delete" onClick={() => handleRemoveQuestion(i)} aria-label={`Delete question ${i + 1}`}>
                       <Trash2 size={14} />
                     </button>
                   </div>
@@ -444,7 +452,7 @@ const TeacherDashboard = () => {
               <div key={test.id} className="td__test-card glass-card">
                 <div className="td__test-card-header">
                   <h3 className="td__test-card-title">{test.title}</h3>
-                  <button className="td__test-card-delete" onClick={() => handleDeleteTest(test.id)}>
+                  <button type="button" className="td__test-card-delete" onClick={() => handleDeleteTest(test.id)} aria-label={`Delete test ${test.title}`}>
                     <Trash2 size={14} />
                   </button>
                 </div>

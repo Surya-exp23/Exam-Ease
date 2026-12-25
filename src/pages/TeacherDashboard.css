@@ -15,12 +15,12 @@
   align-items: center;
   justify-content: space-between;
   backdrop-filter: blur(20px);
-  background: rgba(15, 14, 23, 0.85);
+  background: var(--nav-bg);
   border-bottom: 1px solid var(--border-color);
 }
 
 body.light-mode .td__nav {
-  background: rgba(248, 249, 254, 0.9);
+  background: var(--nav-bg);
 }
 
 .td__nav-logo {
@@ -36,7 +36,7 @@ body.light-mode .td__nav {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  background: linear-gradient(135deg, var(--primary-dark), var(--accent-dark));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -46,7 +46,7 @@ body.light-mode .td__nav {
 .td__nav-role {
   padding: 3px 10px;
   border-radius: 100px;
-  background: rgba(108, 92, 231, 0.15);
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
   color: var(--primary-light);
   font-size: 0.7rem;
   font-weight: 600;
@@ -64,7 +64,7 @@ body.light-mode .td__nav {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
+  background: linear-gradient(135deg, var(--primary-dark), var(--accent-dark));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -125,7 +125,7 @@ body.light-mode .td__nav {
 }
 
 .td__create-btn--active {
-  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  background: var(--danger-bg);
 }
 
 /* ===== ERROR ===== */
@@ -133,10 +133,10 @@ body.light-mode .td__nav {
   max-width: 900px;
   margin: 0 auto 20px;
   padding: 14px 20px;
-  background: rgba(255, 100, 100, 0.1);
-  border: 1px solid rgba(255, 100, 100, 0.3);
+  background: var(--danger-bg);
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
   border-radius: var(--radius-sm);
-  color: #FF6B6B;
+  color: var(--danger);
   font-size: 0.9rem;
 }
 
@@ -194,7 +194,7 @@ body.light-mode .td__nav {
 
 .td__form-input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent);
 }
 
 .td__form-input::placeholder {
@@ -220,7 +220,7 @@ body.light-mode .td__nav {
 
 .td__upload-zone--dragging {
   border-color: var(--primary);
-  background: rgba(108, 92, 231, 0.08);
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
   transform: scale(1.02);
 }
 
@@ -228,7 +228,7 @@ body.light-mode .td__nav {
   width: 72px;
   height: 72px;
   border-radius: 20px;
-  background: linear-gradient(135deg, rgba(108, 92, 231, 0.15), rgba(0, 206, 201, 0.15));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 14%, transparent), color-mix(in srgb, var(--accent) 14%, transparent));
   color: var(--primary-light);
   display: flex;
   align-items: center;
@@ -315,13 +315,13 @@ body.light-mode .td__nav {
 .td__processing-step--active {
   color: var(--primary-light);
   border-color: var(--primary);
-  background: rgba(108, 92, 231, 0.08);
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
 }
 
 .td__processing-step--done {
   color: var(--secondary);
   border-color: var(--secondary);
-  background: rgba(0, 206, 201, 0.08);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .td__processing-step-icon {
@@ -390,7 +390,7 @@ body.light-mode .td__nav {
 
 .td__add-q-input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent);
 }
 
 .td__add-q-input::placeholder {
@@ -479,7 +479,7 @@ body.light-mode .td__nav {
   width: 28px;
   height: 28px;
   border-radius: 6px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  background: linear-gradient(135deg, var(--primary-dark), var(--accent-dark));
   color: #fff;
   display: flex;
   align-items: center;
@@ -499,12 +499,12 @@ body.light-mode .td__nav {
 }
 
 .td__preview-type--mcq {
-  background: rgba(0, 206, 201, 0.15);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
   color: var(--secondary);
 }
 
 .td__preview-type--subjective {
-  background: rgba(253, 121, 168, 0.15);
+  background: color-mix(in srgb, var(--warning) 14%, transparent);
   color: var(--accent);
 }
 
@@ -528,9 +528,9 @@ body.light-mode .td__nav {
 }
 
 .td__preview-delete:hover {
-  background: rgba(255, 100, 100, 0.15);
-  color: #FF6B6B;
-  border-color: rgba(255, 100, 100, 0.3);
+  background: color-mix(in srgb, var(--danger) 35%, transparent);
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 35%, transparent);
 }
 
 .td__preview-text {
@@ -632,16 +632,16 @@ body.light-mode .td__nav {
 }
 
 .td__test-card-delete:hover {
-  background: rgba(255, 100, 100, 0.15);
-  color: #FF6B6B;
-  border-color: rgba(255, 100, 100, 0.3);
+  background: color-mix(in srgb, var(--danger) 35%, transparent);
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 35%, transparent);
 }
 
 .td__test-card-subject {
   display: inline-block;
   padding: 3px 12px;
   border-radius: 100px;
-  background: rgba(0, 206, 201, 0.12);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
   color: var(--secondary);
   font-size: 0.75rem;
   font-weight: 600;
@@ -663,7 +663,7 @@ body.light-mode .td__nav {
   left: 50%;
   transform: translateX(-50%);
   padding: 14px 28px;
-  background: linear-gradient(135deg, #00b894, #00cec9);
+  background: var(--accent-dark);
   color: #fff;
   font-weight: 600;
   font-size: 0.9rem;
@@ -671,7 +671,7 @@ body.light-mode .td__nav {
   display: flex;
   align-items: center;
   gap: 8px;
-  box-shadow: 0 8px 30px rgba(0, 206, 201, 0.3);
+  box-shadow: 0 8px 30px color-mix(in srgb, var(--accent) 14%, transparent);
   z-index: 200;
 }
 
@@ -690,3 +690,56 @@ body.light-mode .td__nav {
     align-items: stretch;
   }
 }
+
+/* Professional polish + responsive */
+.td__nav { padding: 12px 24px; background: var(--nav-bg); }
+body.light-mode .td__nav { background: var(--nav-bg); }
+.td__nav-logo-icon { width: 40px; height: 40px; border-radius: var(--radius-sm); }
+.td__nav-role { background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary); padding: 5px 10px; }
+.td__nav-avatar { width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary-dark), var(--accent-dark)); }
+.td__nav-logout { min-height: 44px; padding: 10px 16px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+.td__actions { flex-wrap: wrap; }
+.td__create-btn--active { background: var(--danger-bg); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent); box-shadow: none; }
+.td__error { border-radius: var(--radius-sm); background: var(--danger-bg); border-color: color-mix(in srgb, var(--danger) 35%, transparent); color: var(--danger); font-weight: 600; }
+.td__create-form { padding: 32px; border-radius: var(--radius); }
+.td__form-input { min-height: 52px; border-radius: var(--radius-sm); background: var(--bg-primary); }
+.td__form-input:focus, .td__add-q-input:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent); }
+.td__upload-zone { padding: 48px 24px; border-radius: var(--radius); }
+.td__upload-zone--dragging { background: color-mix(in srgb, var(--primary) 8%, transparent); transform: none; }
+.td__upload-icon { width: 64px; height: 64px; border-radius: var(--radius); background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); }
+.td__processing-step { min-width: min(300px, 100%); min-height: 48px; border-radius: var(--radius-sm); }
+.td__processing-step--active { color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, transparent); }
+.td__processing-step--done { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.td__add-q { border-radius: var(--radius); background: var(--bg-primary); }
+.td__add-q-type { flex-wrap: wrap; }
+.td__type-btn { min-height: 44px; padding: 10px 18px; border-radius: var(--radius-sm); }
+.td__type-btn--active { background: var(--primary-dark); border-color: var(--primary-dark); }
+.td__add-q-input, .td__add-q-option, .td__add-q-marks-input { border-radius: var(--radius-sm); background: var(--bg-card); }
+.td__add-q-option { min-height: 48px; }
+.td__add-q-marks-input { width: 76px; min-height: 44px; }
+.td__add-q-btn { min-height: 44px; padding: 10px 20px; }
+.td__preview-card { border-radius: var(--radius-sm); }
+.td__preview-num { width: 32px; height: 32px; border-radius: 8px; }
+.td__preview-type--mcq { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.td__preview-type--subjective { background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning); }
+.td__preview-delete, .td__test-card-delete { width: 44px; height: 44px; border-radius: var(--radius-sm); }
+.td__preview-delete:hover, .td__test-card-delete:hover { background: var(--danger-bg); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 35%, transparent); }
+.td__save-btn { min-height: 52px; }
+.td__tests-grid { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+.td__test-card { border-radius: var(--radius); background: var(--bg-card); border: 1px solid var(--border-color); }
+.td__test-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--primary); }
+.td__test-card-subject { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.td__success-toast { border-radius: var(--radius); box-shadow: var(--shadow-md); max-width: calc(100vw - 32px); text-align: center; }
+@media (max-width: 640px) {
+  .td { padding: 88px 16px 48px; }
+  .td__nav { padding: 10px 16px; gap: 12px; }
+  .td__nav-user { gap: 8px; }
+  .td__header { text-align: left; }
+  .td__actions { flex-direction: column; align-items: stretch; }
+  .td__create-form { padding: 24px 20px; }
+  .td__upload-zone { padding: 36px 20px; }
+  .td__add-q { padding: 20px; }
+  .td__success-toast { left: 16px; right: 16px; transform: none; justify-content: center; }
+}
+
+.td__welcome, .td__title, .td__actions, .td__processing { opacity: 1 !important; transform: none !important; }

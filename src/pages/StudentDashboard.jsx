@@ -1,9 +1,7 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { getTests } from '../utils/testStore';
-import { extractTextFromPDF } from '../utils/pdfParser';
-import { simplifyQuestions } from '../utils/geminiApi';
 import gsap from 'gsap';
 import { Brain, FileText, LogOut, BookOpen, ArrowRight, User, Clock } from 'lucide-react';
 import './StudentDashboard.css';
@@ -11,7 +9,7 @@ import './StudentDashboard.css';
 const StudentDashboard = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const [error, setError] = useState('');
+  const [error] = useState('');
   const [availableTests, setAvailableTests] = useState([]);
 
   useEffect(() => {
@@ -70,7 +68,7 @@ const StudentDashboard = () => {
         </p>
       </div>
 
-      {error && <div className="sd__error">{error}</div>}
+      {error && <div className="sd__error" role="alert">{error}</div>}
 
       {/* Available Tests */}
       <div className="sd__section">
