@@ -137,80 +137,14 @@
   line-height: 1.4;
 }
 
-/* Hero Graphics Layering */
+/* Hero exam card */
 .hero__graphics {
   flex: 1;
   position: relative;
-  height: 600px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-
-.hero__background-text {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 15rem;
-  font-weight: 900;
-  color: color-mix(in srgb, var(--text-primary) 8%, transparent);
-  z-index: 0;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
-.hero__mock-phone {
-  width: 280px;
-  height: 560px;
-  background: var(--bg-card);
-  border-radius: 40px;
-  box-shadow: var(--shadow-lg);
-  position: absolute;
-  border: 8px solid #eff2f6;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.hero__mock-phone--back {
-  transform: rotate(-10deg) translateX(-80px) translateY(-40px) scale(0.9);
-  z-index: 1;
-  opacity: 0.8;
-  filter: blur(1px);
-}
-
-.hero__mock-phone--front {
-  transform: rotate(5deg) translateX(60px);
-  z-index: 2;
-  border-color: #fff;
-}
-
-.mock-card {
-  background: var(--bg-secondary);
-  border-radius: 12px;
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--secondary);
-}
-
-.mock-card--primary {
-  background: var(--primary);
-  color: #fff;
-}
-
-.mock-chart {
-  flex: 1;
-  background: linear-gradient(to bottom, var(--primary-light), transparent);
-  border-radius: 12px;
-  opacity: 0.2;
-}
-
 
 /* ===== FEATURES (Your Trusted Partner) ===== */
 .features {
@@ -542,12 +476,7 @@
 .hero__proof-text strong { color: var(--text-primary); }
 .hero__buttons { flex-wrap: wrap; }
 .hero__buttons .btn-primary { width: auto; height: auto; min-height: 52px; border-radius: var(--radius-sm); padding: 14px 28px; background: var(--primary-dark); box-shadow: var(--shadow-sm); }
-.hero__graphics { height: 540px; min-width: 0; }
-.hero__background-text { color: color-mix(in srgb, var(--text-primary) 4%, transparent); }
-.hero__mock-phone { border-radius: 28px; border: 1px solid var(--border-color); box-shadow: var(--shadow-md); }
-.hero__mock-phone--front { border-color: var(--border-color); }
-.mock-card { border-radius: var(--radius-sm); color: var(--text-primary); }
-.mock-card--primary { background: var(--primary-dark); color: #fff; }
+.hero__graphics { min-width: 0; }
 .features, .roles, .how-it-works, .cta { padding: 88px 5%; }
 .features__title, .roles__title, .how-it-works__title, .cta__title { color: var(--text-primary); font-weight: 800; letter-spacing: -0.015em; }
 .features__header-split { margin-bottom: 48px; }
@@ -591,10 +520,7 @@
   .hero__buttons { flex-direction: column; }
   .hero__buttons .btn-primary { width: 100%; }
   .hero__button-label { max-width: 100%; }
-  .hero__graphics { width: 100%; height: 470px; }
-  .hero__mock-phone { width: min(260px, 78vw); height: 500px; }
-  .hero__mock-phone--back { transform: rotate(-8deg) translateX(-52px) translateY(-28px) scale(0.88); }
-  .hero__mock-phone--front { transform: rotate(4deg) translateX(42px); }
+  .hero__graphics { width: 100%; }
   .features, .roles, .how-it-works, .cta { padding: 64px 20px; }
   .features__title, .roles__title, .how-it-works__title, .cta__title { font-size: 2.15rem; }
   .feature-card, .role-card { padding: 26px 22px; }
@@ -604,19 +530,163 @@
   .stats__grid { grid-template-columns: 1fr; gap: 28px; }
   .stat__number { font-size: 2.6rem; }
 }
-
-.hero__mock-phone--back { transform: none; translate: -80px -40px; rotate: -10deg; scale: 0.9; }
-.hero__mock-phone--front { transform: none; translate: 60px 0; rotate: 5deg; }
 @media (max-width: 1000px) {
   .hero__content, .hero__graphics { flex: none; }
   .hero__graphics { width: 100%; }
 }
 @media (max-width: 640px) {
-  .hero__graphics { height: 480px; }
-  .hero__mock-phone--back { transform: none; translate: -52px -28px; rotate: -8deg; scale: 0.88; }
-  .hero__mock-phone--front { transform: none; translate: 42px 0; rotate: 4deg; }
 }
 
 .feature-card--center .feature-card__title, .feature-card--center .feature-card__number { color: #fff; }
 .stats { width: min(1260px, calc(100% - 40px)); margin-inline: auto; }
-.mock-chart { background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--primary) 18%, transparent) 0 10px, transparent 10px 26px); opacity: 0.55; }
+
+/* Clean product card — one straight card, no tilted mock phones */
+.exam-card {
+  width: min(460px, 100%);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  padding: 28px;
+  text-align: left;
+}
+.exam-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.exam-card__progress {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.exam-card__focus {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+body.dark-mode .exam-card__focus { color: var(--accent-light); }
+.exam-card__bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.exam-card__bar span {
+  display: block;
+  width: 20%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+}
+.exam-card__original {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--text-muted) 55%, transparent);
+  text-decoration-thickness: 1px;
+}
+.exam-card__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.exam-card__divider::before,
+.exam-card__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-color);
+}
+.exam-card__divider span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.exam-card__question {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+.exam-card__options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.exam-card__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.exam-card__option--selected {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  color: var(--text-primary);
+}
+.exam-card__radio {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.exam-card__option--selected .exam-card__radio {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+.exam-card__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+}
+.exam-card__tools span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  padding: 8px 12px;
+  border-radius: 999px;
+}
+@media (max-width: 640px) {
+  .exam-card { padding: 22px 20px; }
+  .exam-card__question { font-size: 1.2rem; }
+}

@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Brain, Volume2, Languages, ZoomIn, Shield, ArrowRight, Sparkles, GraduationCap, BookOpen } from 'lucide-react';
+import { Brain, Volume2, Languages, ZoomIn, Shield, ArrowRight, Sparkles, Check, GraduationCap, BookOpen } from 'lucide-react';
 import './LandingPage.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -26,9 +26,6 @@ const LandingPage = () => {
         .to('.hero__buttons', { opacity: 1, y: 0, duration: 0.8 }, '-=0.4')
         .to('.hero__scroll-indicator', { opacity: 1, duration: 0.6 }, '-=0.2');
 
-      // Floating mock phones animation
-      gsap.to('.hero__mock-phone--back', { y: -15, duration: 4, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-      gsap.to('.hero__mock-phone--front', { y: 15, duration: 5, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 1 });
 
       // Features section
       gsap.to('.features__label', { 
@@ -152,18 +149,36 @@ const LandingPage = () => {
         </div>
         
         <div className="hero__graphics" aria-hidden="true">
-          <div className="hero__background-text">EXAM</div>
-          <div className="hero__mock-phone hero__mock-phone--back">
-             <div className="mock-card"><Sparkles size={20}/> <span>Translating</span></div>
-             <div className="mock-card"><Volume2 size={20}/> <span>Dictation Active</span></div>
-             <div className="mock-card"><Shield size={20}/> <span>Focus Mode</span></div>
-          </div>
-          <div className="hero__mock-phone hero__mock-phone--front">
-             <div className="mock-card mock-card--primary"><Brain size={20}/> <span>AI Simplify</span></div>
-             <div className="mock-card"><Volume2 size={20}/> <span>Read Aloud</span></div>
-             <div className="mock-card"><Languages size={20}/> <span>Translate</span></div>
-             <div className="mock-card"><ZoomIn size={20}/> <span>Text Size</span></div>
-             <div className="mock-chart"></div>
+          <div className="exam-card">
+            <div className="exam-card__header">
+              <span className="exam-card__progress">Question 4 of 20</span>
+              <span className="exam-card__focus"><Shield size={14} /> Focus mode</span>
+            </div>
+            <div className="exam-card__bar"><span></span></div>
+            <p className="exam-card__original">
+              Elaborate upon the fundamental principles governing the process of photosynthesis.
+            </p>
+            <div className="exam-card__divider">
+              <span><Sparkles size={14} /> AI simplified</span>
+            </div>
+            <p className="exam-card__question">
+              Explain how photosynthesis works, in simple words.
+            </p>
+            <div className="exam-card__options">
+              <div className="exam-card__option exam-card__option--selected">
+                <span className="exam-card__radio"><Check size={13} /></span>
+                Plants use sunlight to make food
+              </div>
+              <div className="exam-card__option">
+                <span className="exam-card__radio"></span>
+                Plants absorb food from the soil
+              </div>
+            </div>
+            <div className="exam-card__tools">
+              <span><Volume2 size={15} /> Read aloud</span>
+              <span><Languages size={15} /> Translate</span>
+              <span><ZoomIn size={15} /> Text size</span>
+            </div>
           </div>
         </div>
       </section>
