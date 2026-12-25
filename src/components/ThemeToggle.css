@@ -48,3 +48,11 @@
 .theme-toggle--light .theme-toggle__icon-container {
   transform: translateY(23px);
 }
+
+/* Professional polish */
+.theme-toggle { bottom: 20px; right: 20px; width: 48px; height: 48px; border-radius: var(--radius); box-shadow: var(--shadow-md); }
+.theme-toggle:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.theme-toggle__icon-container { height: 96px; }
+.theme-toggle__icon-wrapper { height: 48px; width: 48px; }
+.theme-toggle--dark .theme-toggle__icon-container { transform: translateY(-24px); }
+.theme-toggle--light .theme-toggle__icon-container { transform: translateY(24px); }
