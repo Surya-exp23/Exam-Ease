@@ -116,14 +116,14 @@ const LoginPage = () => {
           <div className="login__roles">
             <p className="login__tagline">I am a...</p>
             <div className="login__role-grid">
-              <button className="login__role-card" onClick={() => handleRoleSelect('student')}>
+              <button type="button" className="login__role-card" onClick={() => handleRoleSelect('student')}>
                 <div className="login__role-icon login__role-icon--student">
                   <GraduationCap size={32} />
                 </div>
                 <h3 className="login__role-title">Student</h3>
                 <p className="login__role-desc">Take simplified exams with accessibility tools</p>
               </button>
-              <button className="login__role-card" onClick={() => handleRoleSelect('teacher')}>
+              <button type="button" className="login__role-card" onClick={() => handleRoleSelect('teacher')}>
                 <div className="login__role-icon login__role-icon--teacher">
                   <BookOpen size={32} />
                 </div>
@@ -144,7 +144,7 @@ const LoginPage = () => {
               </span>
             </p>
 
-            {error && <div className="login__error">{error}</div>}
+            {error && <div className="login__error" role="alert">{error}</div>}
 
             <button className="login__google" onClick={handleGoogleLogin} disabled={loading}>
               <svg className="login__google-icon" viewBox="0 0 24 24">
@@ -161,9 +161,11 @@ const LoginPage = () => {
             <form className="login__form" onSubmit={handleEmailSubmit}>
               {isSignup && (
                 <div className="login__input-group">
-                  <label className="login__label">Full Name</label>
+                  <label className="login__label" htmlFor="login-name">Full Name</label>
                   <input
                     className="login__input"
+                    id="login-name"
+                    autoComplete="name"
                     type="text"
                     placeholder="Enter your name"
                     value={name}
@@ -173,9 +175,11 @@ const LoginPage = () => {
                 </div>
               )}
               <div className="login__input-group">
-                <label className="login__label">Email</label>
+                <label className="login__label" htmlFor="login-email">Email</label>
                 <input
                   className="login__input"
+                  id="login-email"
+                  autoComplete="email"
                   type="email"
                   placeholder="you@email.com"
                   value={email}
@@ -184,9 +188,11 @@ const LoginPage = () => {
                 />
               </div>
               <div className="login__input-group">
-                <label className="login__label">Password</label>
+                <label className="login__label" htmlFor="login-password">Password</label>
                 <input
                   className="login__input"
+                  id="login-password"
+                  autoComplete={isSignup ? 'new-password' : 'current-password'}
                   type="password"
                   placeholder="••••••••"
                   value={password}

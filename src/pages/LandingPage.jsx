@@ -124,41 +124,45 @@ const LandingPage = () => {
         <div className="hero__content">
           <div className="hero__badge">
             <span className="hero__badge-dot"></span>
-            AI-POWERED EXAM ASSISTANCE !
+            AI-POWERED EXAM ASSISTANCE
           </div>
           <h1 className="hero__title">
             Best <span className="premium-text">accessible</span><br/> testing platform<br/> for every student.
           </h1>
           <div className="hero__social-proof">
-            <div className="hero__avatars">
+            <div className="hero__avatars" aria-hidden="true">
               <div className="avatar avatar--1"></div>
               <div className="avatar avatar--2"></div>
               <div className="avatar avatar--3"></div>
             </div>
             <div className="hero__proof-text">
-              <strong>168K+</strong>
-              <span>Students Helped</span>
+              <strong>Built for</strong>
+              <span>Students with dyslexia</span>
             </div>
           </div>
           <p className="hero__subtitle">
-            ExamEase leverages advanced local AI to instantly translate complex exam papers into clear, dyslexia-friendly formats. Assess knowledge, not reading ability.
+            ExamEase uses AI to turn complex exam papers into clear, dyslexia-friendly questions — with read-aloud, focus mode and translation built in. Assess knowledge, not reading ability.
           </p>
           <div className="hero__buttons">
             <button className="btn-primary" onClick={() => navigate('/login')}>
-               <ArrowRight size={18} />
+              Get started <ArrowRight size={18} />
             </button>
             <span className="hero__button-label">Explore the platform features and get started today.</span>
           </div>
         </div>
         
-        <div className="hero__graphics">
+        <div className="hero__graphics" aria-hidden="true">
           <div className="hero__background-text">EXAM</div>
           <div className="hero__mock-phone hero__mock-phone--back">
              <div className="mock-card"><Sparkles size={20}/> <span>Translating</span></div>
              <div className="mock-card"><Volume2 size={20}/> <span>Dictation Active</span></div>
+             <div className="mock-card"><Shield size={20}/> <span>Focus Mode</span></div>
           </div>
           <div className="hero__mock-phone hero__mock-phone--front">
              <div className="mock-card mock-card--primary"><Brain size={20}/> <span>AI Simplify</span></div>
+             <div className="mock-card"><Volume2 size={20}/> <span>Read Aloud</span></div>
+             <div className="mock-card"><Languages size={20}/> <span>Translate</span></div>
+             <div className="mock-card"><ZoomIn size={20}/> <span>Text Size</span></div>
              <div className="mock-chart"></div>
           </div>
         </div>
@@ -171,7 +175,7 @@ const LandingPage = () => {
             Your <span className="premium-text">trusted</span> partner for<br/> accessible testing.
           </h2>
           <p className="features__subtitle">
-            ExamEase unites and secures a growing ecosystem of specialized tools designed specifically to help neurodivergent students succeed.
+            A focused set of tools that help students with dyslexia read, understand and answer exam questions with confidence.
           </p>
         </div>
         
@@ -180,7 +184,7 @@ const LandingPage = () => {
             <span className="feature-card__number">01.</span>
             <h3 className="feature-card__title">Intelligent Simplification</h3>
             <p className="feature-card__desc">
-              Transform verbose, convoluted questions into clear language instantly without changing the core academic meaning.
+              Turn long, complex questions into clear language without changing what is being asked.
             </p>
           </div>
           
@@ -188,7 +192,7 @@ const LandingPage = () => {
             <span className="feature-card__number">02.</span>
             <h3 className="feature-card__title">Immersive Dictation</h3>
             <p className="feature-card__desc">
-              Experience exams dynamically. Every question and option can be dictated aloud at adjustable speeds to supplement reading.
+              Every question and option can be read aloud, so students can listen as well as read.
             </p>
             <button className="feature-card__btn" onClick={() => navigate('/login')}>Learn More <ArrowRight size={14}/></button>
           </div>
@@ -197,7 +201,7 @@ const LandingPage = () => {
             <span className="feature-card__number">03.</span>
             <h3 className="feature-card__title">Tailored Visual Engine</h3>
             <p className="feature-card__desc">
-              Take full control. Toggle Dyslexia anti-flip fonts, engage high-contrast mode, or isolate questions using cinematic Focus Mode.
+              Switch to a dyslexia-friendly font, adjust text size and theme, or isolate one question at a time with Focus Mode.
             </p>
           </div>
         </div>
@@ -258,21 +262,21 @@ const LandingPage = () => {
             <div className="step__number">1</div>
             <div className="step__content">
               <h3>Upload & <span className="premium-text">Analyze</span></h3>
-              <p>Teachers or students upload standard PDF exam papers. Our system securely extracts the raw text while preserving the fundamental structure of the document.</p>
+              <p>Teachers upload a standard PDF exam paper, and ExamEase extracts its text.</p>
             </div>
           </div>
           <div className="step">
             <div className="step__number">2</div>
             <div className="step__content">
               <h3>AI <span className="premium-text">Processing Engine</span></h3>
-              <p>Our localized Machine Learning models logically restructure complex paragraphs into digestible sentences, randomly extracting MCQs and Subjective prompts dynamically.</p>
+              <p>The AI extracts the real questions from the paper and rewrites them in simpler language, keeping multiple-choice options and marks intact.</p>
             </div>
           </div>
           <div className="step">
             <div className="step__number">3</div>
             <div className="step__content">
               <h3>Accessible <span className="premium-text">Execution</span></h3>
-              <p>The student enters a heavily customized, full-screen lockdown environment complete with dyslexia-optimized fonts, focus mode, and auditory translation tools.</p>
+              <p>The student takes the exam full-screen with a dyslexia-friendly font, focus mode, text-to-speech and translation tools.</p>
             </div>
           </div>
         </div>
@@ -282,16 +286,16 @@ const LandingPage = () => {
       <section className="stats" ref={statsRef}>
         <div className="stats__grid">
           <div className="stat">
-            <div className="stat__number">15-20%</div>
-            <div className="stat__label">Of people are dyslexic</div>
+            <div className="stat__number">19</div>
+            <div className="stat__label">Translation languages</div>
           </div>
           <div className="stat">
-            <div className="stat__number">15+</div>
-            <div className="stat__label">Languages supported</div>
+            <div className="stat__number">6</div>
+            <div className="stat__label">Accessibility tools in the exam</div>
           </div>
           <div className="stat">
-            <div className="stat__number">100%</div>
-            <div className="stat__label">Free to use</div>
+            <div className="stat__number">2</div>
+            <div className="stat__label">Role-based dashboards</div>
           </div>
         </div>
       </section>
